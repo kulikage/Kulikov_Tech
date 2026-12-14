@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261214-sales">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,18 +84,44 @@
         </ul>
         <p>The rebuilt printer then ran production around the clock with a near-zero failure rate.</p>
 
-        <h2>Results</h2>
+        <h2 id="sales">Sales and installations</h2>
         <div class="stat-row">
           <div class="stat"><strong>≈3,000</strong><span>seal kits sold</span></div>
           <div class="stat"><strong>15,000+</strong><span>components made</span></div>
-          <div class="stat"><strong>End to end</strong><span>from design to sales</span></div>
+          <div class="stat"><strong>2,813</strong><span>recorded installations</span></div>
         </div>
-        <p class="muted">Figures as of November 2026.</p>
+        <p class="muted">Through November 2026. The sales total is approximate. The chart counts only installations in the monthly records.</p>
 
-        <figure class="figure">
-          <img src="assets/impact_chart.png" alt="Chart of upgraded vehicles growing from about 30 in early 2020 to 2,748 in July 2026, with a dashed line for the cumulative CO2 estimate reaching about 3,420 tons" width="1189" height="690" loading="lazy">
-          <figcaption>Upgraded vehicles through July 2026, with a scenario estimate of CO₂ avoided. The estimate assumes 15,000 km per vehicle per year, 6.4 L/100 km and a 15% fuel saving, at 2.68 kg CO₂ per liter. The 15% figure comes from customer reports, not a controlled test; the CO₂ and tree figures are cumulative estimates, not measurements.</figcaption>
+        <figure class="figure sales-figure">
+          <div id="sales-panel" hidden>
+            <div class="sales-switch" role="group" aria-label="Chart series">
+              <button type="button" data-series="installs" aria-pressed="true">Installations</button>
+              <button type="button" data-series="co2" aria-pressed="false">CO₂ estimate</button>
+            </div>
+            <div class="sales-readout">
+              <div><span>Cumulative total</span><output for="sales-month" aria-live="off"></output></div>
+              <div><time></time><span class="sales-change"></span></div>
+            </div>
+            <svg id="sales-plot" class="sales-svg" aria-hidden="true"></svg>
+            <input id="sales-month" type="range" min="0" max="82" step="1" value="82" aria-label="Select month" aria-describedby="sales-help">
+            <label for="sales-month" id="sales-help">Move the slider or tap the chart to explore each month.</label>
+            <p class="sales-note" hidden>These are modeled savings. December 2026 projects a full month with no additional installations.</p>
+          </div>
+          <div id="sales-fallback">
+            <img src="assets/impact_chart.png?v=20261214" alt="Recorded installations grew from 32 in January 2020 to 2,813 in November 2026. The scenario projects 3,862.0 metric tons of avoided CO₂ through December 2026." width="1680" height="1162" loading="lazy">
+          </div>
+          <figcaption>
+            <span>Missing entries count as zero new installations.</span>
+            <a href="assets/impact_chart.png?v=20261214" download="Kulikov-seal-installations-2026.png">Download both charts (PNG)</a>
+          </figcaption>
         </figure>
+
+        <details class="sales-method">
+          <summary>How I estimated avoided CO₂</summary>
+          <p>The model assumes each installation stays in service from the start of its recorded month. It counts one vehicle per installation, with no allowance for replacements or vehicles leaving service.</p>
+          <p>At 15,000 km per year and 6.4 L of diesel per 100 km, a vehicle uses 960 L per year. A 15% reduction would save 144 L. That percentage comes from customer reports and has not been verified in a controlled test.</p>
+          <p>I multiply each month’s cumulative installation count by 12 L and 2.68 kg CO₂ per liter, then sum the months. This gives <strong>3,771.5 metric tons through November 2026</strong> and a projected <strong>3,862.0 metric tons through December</strong>. Actual fuel savings and emissions depend on the original leak, mileage and driving conditions.</p>
+        </details>
         <p>Restoring an airtight intake path brings the engine back to its designed boost pressure, which supports the fuel economy it was built for.</p>
 
         <div class="case-cta">
@@ -124,5 +150,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="seal-sales.js?v=20261214"></script>
 </body>
 </html>

@@ -762,45 +762,185 @@ p {
   padding: 12px 20px;
 }
 
-.figure-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+/* Recorded seal installations and the separate emissions scenario. */
+.sales-preview {
   width: 100%;
-  max-width: 320px;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  min-height: 190px;
+  padding: clamp(16px, 2.2vw, 28px);
+  background: #0c1828;
+  color: #f1f6fd;
+  --series: #55e4c0;
+  --plot-label: #afc2d7;
+  --plot-grid: #2b4059;
 }
 
-.figure-stats div {
-  background: var(--surface);
-  border: 1.5px solid var(--ink);
-  border-radius: 10px;
-  padding: 12px 14px;
+.sales-preview figcaption {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
-.figure-stats strong {
-  display: block;
-  font-size: 30px;
-  line-height: 1.05;
+.sales-preview strong {
+  margin-right: 5px;
+  font-size: clamp(26px, 3vw, 36px);
   font-weight: 800;
-  letter-spacing: -.02em;
+  letter-spacing: -.03em;
+}
+
+.sales-preview figcaption span {
+  display: block;
+  color: var(--plot-label);
+  font-size: 12px;
+}
+
+.sales-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  color: var(--series);
+}
+
+.sales-svg text {
+  font: 600 12px Manrope, system-ui, sans-serif;
+  fill: var(--plot-label, var(--muted));
+}
+
+.plot-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.plot-guide { stroke: currentColor; stroke-dasharray: 3 4; opacity: .55; }
+.sales-preview .plot-guide { display: none; }
+.plot-dot { fill: currentColor; stroke: var(--surface); stroke-width: 2; }
+.sales-preview .plot-dot { stroke: white; }
+.plot-rule { stroke: var(--plot-grid, var(--line)); }
+
+#sales-panel {
+  --series: #08796a;
+  padding: clamp(14px, 3vw, 26px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
   font-variant-numeric: tabular-nums;
 }
 
-.figure-stats span {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-  margin-top: 4px;
+#sales-panel[data-series="co2"] { --series: #ae4b08; }
+#sales-panel[data-series="co2"] .plot-line { stroke-dasharray: 6 5; }
+[data-theme="dark"] #sales-panel { --series: #55e4c0; }
+[data-theme="dark"] #sales-panel[data-series="co2"] { --series: #ffba79; }
+
+.sales-switch {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
 }
 
-.figure-stats .as-of {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
+.sales-switch button {
+  background: transparent;
   color: var(--muted);
+  border: none;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.sales-switch button[aria-pressed="true"] {
+  color: var(--series);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.sales-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 22px 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sales-readout output {
+  color: var(--series);
+  display: block;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+
+.sales-readout time {
+  color: var(--ink);
+  display: block;
+  font-weight: 800;
+}
+
+#sales-plot {
+  height: clamp(190px, 28vw, 268px);
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+#sales-month {
+  display: block;
+  width: calc(100% - 38px);
+  margin: 6px 0 0 38px;
+  padding: 0;
+  height: 34px;
+  accent-color: var(--series);
+  cursor: pointer;
+}
+
+#sales-help {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
   text-align: center;
+}
+
+.sales-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.sales-note, .sales-method {
+  font-size: 15px;
+  margin: 16px 0 20px;
+}
+
+.sales-note { color: var(--series); margin-bottom: 0; }
+.sales-method summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.sales-method p { margin: 12px 0; }
+
+@media (max-width: 640px) {
+  .sales-switch { display: grid; }
+  .sales-switch button { padding: 9px 2px; font-size: 13px; }
+  .sales-readout { flex-direction: column; align-items: start; margin-top: 16px; }
+  .sales-readout time { display: inline; margin-right: 6px; }
+  .sales-change { display: block; }
+  #sales + .stat-row { grid-template-columns: 1fr; gap: 6px; }
+  #sales + .stat-row .stat { display: flex; align-items: center; gap: 14px; padding: 12px; }
+  #sales + .stat-row strong { font-size: 23px; min-width: 100px; }
+  #sales + .stat-row span { margin: 0; font-size: 14px; }
 }
 
 .stage-track {

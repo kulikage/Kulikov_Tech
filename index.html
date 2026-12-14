@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261214">
+  <link rel="stylesheet" href="styles.css?v=20261214-sales">
 
   <script type="application/ld+json">
   {
@@ -156,12 +156,13 @@
 
         <div class="cards">
           <article class="card">
-            <figure class="card-figure graph" aria-label="Sales figures">
-              <div class="figure-stats">
-                <div><strong>≈3,000</strong><span>kits sold</span></div>
-                <div><strong>15,000+</strong><span>components made</span></div>
-                <p class="as-of">As of November 2026</p>
-              </div>
+            <figure class="card-figure sales-preview">
+              <figcaption><strong>2,813</strong> recorded installations <span>Jan 2020 – Nov 2026</span></figcaption>
+              <svg class="sales-svg" id="sales-preview" aria-hidden="true">
+                <svg width="100%" height="100%" viewBox="0 0 82 3000" preserveAspectRatio="none">
+                  <polyline fill="none" stroke="currentColor" stroke-width="2.8" vector-effect="non-scaling-stroke" points="0,2968 1,2945 2,2921 3,2917 4,2915 5,2855 6,2813 7,2783 8,2753 9,2743 10,2721 11,2695 12,2681 13,2652 14,2632 15,2614 16,2589 17,2568 18,2538 19,2498 20,2473 21,2438 22,2411 23,2396 24,2358 25,2342 26,2289 27,2219 28,2187 29,2103 30,2063 31,2028 32,1977 33,1911 34,1874 35,1830 36,1775 37,1764 38,1746 39,1683 40,1665 41,1614 42,1475 43,1400 44,1328 45,1277 46,1216 47,1166 48,1101 49,1100 50,1100 51,1100 52,1100 53,1100 54,1010 55,960 56,960 57,960 58,960 59,900 60,830 61,830 62,830 63,770 64,770 65,680 66,680 67,610 68,500 69,500 70,500 71,500 72,450 73,450 74,385 75,342 76,342 77,312 78,312 79,277 80,262 81,247 82,187"/>
+                </svg>
+              </svg>
             </figure>
             <div class="card-body">
               <h3>Production TPU seals on a modified FDM printer</h3>
@@ -173,6 +174,7 @@
               </dl>
               <div class="card-links">
                 <a class="text-link" href="case-fdm.html">Read the case study</a>
+                <a class="text-link" href="case-fdm.html#sales">Explore the data</a>
               </div>
             </div>
           </article>
@@ -495,5 +497,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="seal-sales.js?v=20261214"></script>
 </body>
 </html>
